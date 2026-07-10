@@ -40,17 +40,23 @@ class DatabaseConn {
       `);
 
             await this.pool.query(`
-        CREATE TABLE IF NOT EXISTS issues(
-        id SERIAL PRIMARY KEY,
-        title VARCHAR(150) NOT NULL,
-        description TEXT NOT NULL CHECK (char_length(description) >= 20),
-        type VARCHAR(20) NOT NULL CHECK (type IN ('bug', 'feature_request')),
-        status VARCHAR(20) NOT NULL DEFAULT 'open'
-        CHECK (status IN ('open', 'in_progress', 'resolved')),
-        reporter_id INT,
+        CREATE TABLE issues (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(255) NOT NULL,
+        description TEXT NOT NULL,
+        type ENUM('bug', 'feature_request') NOT NULL,
+        status ENUM('open', 'in_progress', 'resolved')
+        NOT NULL DEFAULT 'open',
+        reporter_id INT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
 
-        created_at TIMESTAMP DEFAULT NOW(),
-        updated_at TIMESTAMP DEFAULT NOW()
+        CONSTRAINT fk_reporter
+        FOREIGN KEY (reporter_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
       )
       `);
 

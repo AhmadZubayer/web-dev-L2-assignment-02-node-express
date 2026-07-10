@@ -12,6 +12,42 @@ DevPulse is a collaborative platform for software teams to report bugs, suggest 
 - **Database**: PostgreSQL (NeonDB)
 - **Security**: bcrypt, jsonwebtoken
 
+## Folder Structure
+```
+└── src
+    ├── config
+    │   └── config.ts
+    ├── db
+    │   └── db.ts
+    ├── middlewares
+    │   ├── auth.ts
+    │   ├── globalErrorHandler.ts
+    │   ├── index.d.ts
+    │   └── verifyRole.ts
+    ├── modules
+    │   ├── auth
+    │   │   ├── auth.controller.ts
+    │   │   ├── auth.interface.ts
+    │   │   ├── auth.route.ts
+    │   │   ├── auth.service.ts
+    │   │   └── auth.utils.ts
+    │   └── issues
+    │       ├── issue.controller.ts
+    │       ├── issue.interface.ts
+    │       ├── issue.route.ts
+    │       └── issue.service.ts
+    ├── types
+    │   ├── issueStatus.constant.ts
+    │   ├── issueType.constant.ts
+    │   ├── response.type.ts
+    │   └── roles.constant.ts
+    ├── utils
+    │   ├── AppError.ts
+    │   └── sendResponse.ts
+    ├── app.ts
+    └── server.ts
+```
+
 ## Features
 - **User Authentication**: Secure signup, login, and JWT-based authentication.
 - **Role-Based Access Control**:
