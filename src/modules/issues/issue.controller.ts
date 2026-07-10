@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
+import type { ROLES } from "../../types/roles.constant";
+import AppError from "../../utils/AppError";
 import sendResponse from "../../utils/sendResponse";
 import { issueService } from "./issue.service";
 
@@ -13,12 +15,13 @@ const createIssue = async (req: Request, res: Response) => {
       message: "Issue created successfully",
       data: result,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as AppError;
     sendResponse(res, {
-      statusCode: error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
+      statusCode: err.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };
@@ -37,12 +40,13 @@ const getAllIssues = async (req: Request, res: Response) => {
       message: "Issues retrived successfully",
       data: result,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as AppError;
     sendResponse(res, {
-      statusCode: error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
+      statusCode: err.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };
@@ -58,12 +62,13 @@ const getIssueById = async (req: Request, res: Response) => {
       message: "Issue retrived successfully",
       data: result,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as AppError;
     sendResponse(res, {
-      statusCode: error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
+      statusCode: err.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };
@@ -73,7 +78,7 @@ const updateIssue = async (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const requester = {
       id: req.user?.id as number,
-      role: req.user?.role as any,
+      role: req.user?.role as ROLES,
     };
     const result = await issueService.updateIssue(id, req.body, requester);
 
@@ -83,12 +88,13 @@ const updateIssue = async (req: Request, res: Response) => {
       message: "Issue updated successfully",
       data: result,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as AppError;
     sendResponse(res, {
-      statusCode: error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
+      statusCode: err.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };
@@ -103,12 +109,13 @@ const deleteIssue = async (req: Request, res: Response) => {
       success: true,
       message: "Issue deleted successfully",
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as AppError;
     sendResponse(res, {
-      statusCode: error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
+      statusCode: err.statusCode || StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };

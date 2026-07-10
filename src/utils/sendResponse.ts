@@ -13,7 +13,7 @@ const sendResponse = <T>(res: Response, response: TResponse<T>) => {
   return res.status(response.statusCode).json({
     success: response.success,
     message: response.message,
-    error: response.error,
+    errors: response.errors,
   });
 };
 

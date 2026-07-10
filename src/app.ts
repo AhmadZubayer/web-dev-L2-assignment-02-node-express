@@ -7,19 +7,16 @@ import express, {
 } from "express";
 import { authRoutes } from "./modules/auth/auth.route";
 import { issueRoutes } from "./modules/issues/issue.route";
+import globalErrorHandler from "./middlewares/globalErrorHandler";
+import notFound from "./middlewares/notFound";
 
 const app: Application = express();
 
 app.use(CookieParser());
+app.use(cors());
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
-
-// app.use(
-//   cors({
-//     origin: "http://localhost:3000",
-//   }),
-// );
 
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
@@ -31,5 +28,9 @@ app.get("/", (req: Request, res: Response) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/issues", issueRoutes);
+
+app.use(notFound);
+app.use(globalErrorHandler);
+
 
 export default app;

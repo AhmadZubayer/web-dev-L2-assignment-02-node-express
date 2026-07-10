@@ -3,7 +3,7 @@ import config from "../../config/config";
 import type { IJwtPayload } from "./auth.interface";
 import type { Response } from "express";
 
-export const createJwtPayload = (user : any) => ({
+export const createJwtPayload = (user : IJwtPayload) => ({
     id : user.id,
     name : user.name,
     role : user.role,

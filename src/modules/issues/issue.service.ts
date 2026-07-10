@@ -1,6 +1,7 @@
 import { StatusCodes } from "http-status-codes";
 import DatabaseConn from "../../db/db";
 import { ISSUE_STATUS } from "../../types/issueStatus.constant";
+import type { ROLES } from "../../types/roles.constant";
 import { USER_ROLE } from "../../types/roles.constant";
 import AppError from "../../utils/AppError";
 import type { TCreateIssuePayload, TIssue, TIssueWithReporter, TRequester, TUpdateIssuePayload } from "./issue.interface";
@@ -49,7 +50,7 @@ const getAllIssues = async (
     status?: string
 ): Promise<TIssueWithReporter[]> => {
     let query = `SELECT * FROM issues WHERE 1=1`;
-    const values: any[] = [];
+    const values: string[] = [];
 
     if (type) {
         values.push(type);

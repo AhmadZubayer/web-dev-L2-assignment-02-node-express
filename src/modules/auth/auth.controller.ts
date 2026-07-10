@@ -16,12 +16,13 @@ const loginUser = async (req: Request, res: Response) => {
       message: "Login successful",
       data: responseData,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as Error;
     sendResponse(res, {
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };
@@ -38,12 +39,13 @@ const signupUser = async (req: Request, res: Response) => {
       message: "User registered successfully",
       data: responseData,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as Error;
     sendResponse(res, {
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };
@@ -60,12 +62,13 @@ const refreshToken = async (req: Request, res: Response) => {
       message: "Access token generated successfully",
       data: result,
     });
-  } catch (error: any) {
+  } catch (error) {
+    const err = error as Error;
     sendResponse(res, {
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
-      message: error.message,
-      error,
+      message: err.message,
+      errors: err,
     });
   }
 };

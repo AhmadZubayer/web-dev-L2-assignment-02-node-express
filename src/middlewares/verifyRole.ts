@@ -11,7 +11,7 @@ export const verifyRole = (...allowedRoles: ROLES[]) => {
                 success: false,
                 message: "Forbidden: you dont have access for this action",
                 data: null,
-                error: `Unauthorized Access`,
+                errors: `Unauthorized Access`,
             });
             return;
         }

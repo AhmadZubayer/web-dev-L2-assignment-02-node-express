@@ -35,7 +35,7 @@ export const auth = async (req: Request, res: Response, next: NextFunction) => {
             success: false,
             message: "Unauthorized Access",
             data: null,
-            error: error instanceof Error ? error.message : "Invalid token",
+            errors: error.message,
         });
     }
 };

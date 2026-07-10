@@ -1,16 +1,16 @@
 # DevPulse - Internal Tech Issue & Feature Tracker
-
+This repository contains the soucr code of DevPulse Backend Express Server. 
 DevPulse is a collaborative platform for software teams to report bugs, suggest features, and coordinate resolutions.
 
 ## Live URL
-[DevPulse Live Tracker](https://devpulse-tracker.onrender.com) *(Placeholder)*
+[DevPulse Live Tracker](https://devpulse-express-server-a02.vercel.app/) *(https://devpulse-express-server-a02.vercel.app/)*
 
 ## Tech Stack
-- **Runtime**: Node.js (v24.x or higher)
+- **Runtime**: Node.js 
 - **Language**: TypeScript
 - **Framework**: Express.js
-- **Database**: PostgreSQL (raw SQL queries using `pg` driver)
-- **Security**: bcrypt (password hashing), jsonwebtoken (JWT validation)
+- **Database**: PostgreSQL (NeonDB)
+- **Security**: bcrypt, jsonwebtoken
 
 ## Features
 - **User Authentication**: Secure signup, login, and JWT-based authentication.
@@ -18,6 +18,12 @@ DevPulse is a collaborative platform for software teams to report bugs, suggest 
   - **Contributor**: Register, login, create issues, view all issues, and edit own open issues.
   - **Maintainer**: Full access to edit any issue, delete any issue, and change workflow status.
 - **Issue Management**: Create, read, update, and delete issues with optional filtering and sorting.
+
+## Entities: Contributor & Maintainer
+Contributor can POST and UPDATE(PATCH) his own issue.
+Maintainer can UPDATE(PATCH) and DELETE any issue.
+Anyone can view all issues (PUBLIC).
+
 
 ## Database Schema
 
@@ -47,9 +53,9 @@ DevPulse is a collaborative platform for software teams to report bugs, suggest 
 3. Configure your environment variables in a `.env` file in the root directory:
    ```env
    PORT=5000
-   DATABASE_URL=postgres://user:password@localhost:5432/db_name
-   JWT_ACCESS_SECRET=your_access_secret
-   JWT_REFRESH_SECRET=your_refresh_secret
+   CONNECTION_STRING=postgres://user:password@localhost:5432/db_name
+   JWT_SECRET=your_access_secret
+   REFRESH_SECRET=your_refresh_secret
    ```
 4. Start the local development server:
    ```bash
