@@ -7,7 +7,8 @@ import {
   verifyRefreshToken,
 } from "./auth.utils";
 import type { JwtPayload } from "jsonwebtoken";
-import { QueryResult } from "pg";
+import type { QueryResult } from "pg";
+import type { ILoginUser, ISignupUser } from "./auth.interface";
 
 const pool = Database.getConnectionInstance().getPool();
 
@@ -15,7 +16,7 @@ const getUserByEmail = async (email: string): Promise<QueryResult> => {
   return await pool.query(`SELECT * FROM users WHERE email = $1`, [email]);
 };
 
-const loginUserDB = async (payload: { email: string; password: string }) => {
+const loginUserDB = async (payload: ILoginUser) => {
   const { email, password } = payload;
   const userData = await getUserByEmail(email);
   if (userData.rows.length === 0) {
@@ -33,7 +34,41 @@ const loginUserDB = async (payload: { email: string; password: string }) => {
   const accessToken = generateAccessToken(jwtpayload);
   const refreshToken = generateRefreshToken(jwtpayload);
 
-  return { accessToken, refreshToken };
+  return {
+    token : accessToken,
+    refreshToken : refreshToken,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      created_at: user.created_at,
+      updated_at: user.updated_at,
+    },
+  };
+};
+
+const signupUserDB = async (payload: ISignupUser) => {
+  const { name, email, password, role } = payload;
+
+  const existingUser = await getUserByEmail(email);
+
+  if (existingUser.rows.length > 0) {
+    throw new Error("Email already exists");
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  const result = await pool.query(
+    `
+    INSERT INTO users (name, email, password, role)
+    VALUES ($1, $2, $3, $4)
+    RETURNING id, name, email, role, created_at, updated_at
+    `,
+    [name, email, hashedPassword, role],
+  );
+
+  return result.rows[0];
 };
 
 const generateNewToken = async (token: string) => {
@@ -50,13 +85,14 @@ const generateNewToken = async (token: string) => {
   }
 
   const user = userData.rows[0];
-  const jwtpayload = createJwtPayload(user)
+  const jwtpayload = createJwtPayload(user);
   const accessToken = generateAccessToken(jwtpayload);
-  return {accessToken};
+  return { accessToken };
 };
 
-export const authService =  {
-    getUserByEmail,
-    loginUserDB,
-    generateNewToken
-}
+export const authService = {
+  getUserByEmail,
+  loginUserDB,
+  signupUserDB,
+  generateNewToken,
+};

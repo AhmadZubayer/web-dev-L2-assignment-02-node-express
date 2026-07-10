@@ -1,5 +1,7 @@
 import jwt from "jsonwebtoken";
 import config from "../../config/config";
+import type { IJwtPayload } from "./auth.interface";
+import type { Response } from "express";
 
 export const createJwtPayload = (user : any) => ({
     id : user.id,
@@ -8,7 +10,7 @@ export const createJwtPayload = (user : any) => ({
     email: user.email,
 })
 
-export const generateAccessToken = (payload : object) => {
+export const generateAccessToken = (payload : IJwtPayload) => {
     return jwt.sign(payload, config.secret as string, {expiresIn: "1d"});
 }
 
@@ -23,3 +25,11 @@ export const verifyAccessToken = (token : string) => {
 export const verifyRefreshToken = (token : string) => {
     return jwt.verify(token, config.refreshSecret as string);
 }
+
+export const setAuthCookie = (res: Response, refreshToken: string) => {
+  res.cookie("refreshToken", refreshToken, {
+    secure: false,
+    httpOnly: true,
+    sameSite: "lax",
+  });
+};

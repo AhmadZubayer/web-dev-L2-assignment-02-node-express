@@ -1,24 +1,41 @@
 import type { Request, Response } from "express";
 import sendResponse from "../../utils/sendResponse";
 import { authService } from "./auth.service";
+import { setAuthCookie } from "./auth.utils";
 
 const loginUser = async (req: Request, res: Response) => {
   try {
     const result = await authService.loginUserDB(req.body);
-
-    const { refreshToken } = result;
-
-    res.cookie("refreshToken", refreshToken, {
-      secure: false, 
-      httpOnly: true,
-      sameSite: "lax",
-    });
+    const { refreshToken, ...responseData } = result;
+    setAuthCookie(res, refreshToken);
 
     sendResponse(res, {
       statusCode: 200,
       success: true,
       message: "Login successful",
-      data: result,
+      data: responseData,
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
+      message: error.message,
+      error,
+    });
+  }
+};
+
+const signupUser = async (req: Request, res: Response) => {
+  try {
+    const result = await authService.signupUserDB(req.body);
+    const { refreshToken, ...responseData } = result;
+    setAuthCookie(res, refreshToken);
+
+    sendResponse(res, {
+      statusCode: 201,
+      success: true,
+      message: "User registered successfully",
+      data: responseData,
     });
   } catch (error: any) {
     sendResponse(res, {
@@ -54,5 +71,6 @@ const refreshToken = async (req: Request, res: Response) => {
 
 export const authController = {
   loginUser,
+  signupUser,
   refreshToken,
 };
