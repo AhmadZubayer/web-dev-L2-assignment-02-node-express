@@ -5,7 +5,7 @@ import app from "./app";
 const main = async () => {
     await Database.getConnectionInstance().initDB(); // Singleton creational design pattern
     app.listen(config.port, () => {
-    console.log(`Example app listening on port ${config.port}`);
+    console.log(`DevPulse Express app listening on port ${config.port}`);
   });
 }
 
