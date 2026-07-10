@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { StatusCodes } from "http-status-codes";
 import sendResponse from "../../utils/sendResponse";
 import { authService } from "./auth.service";
 import { setAuthCookie } from "./auth.utils";
@@ -10,14 +11,14 @@ const loginUser = async (req: Request, res: Response) => {
     setAuthCookie(res, refreshToken);
 
     sendResponse(res, {
-      statusCode: 200,
+      statusCode: StatusCodes.OK,
       success: true,
       message: "Login successful",
       data: responseData,
     });
   } catch (error: any) {
     sendResponse(res, {
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
       message: error.message,
       error,
@@ -32,14 +33,14 @@ const signupUser = async (req: Request, res: Response) => {
     setAuthCookie(res, refreshToken);
 
     sendResponse(res, {
-      statusCode: 201,
+      statusCode: StatusCodes.CREATED,
       success: true,
       message: "User registered successfully",
       data: responseData,
     });
   } catch (error: any) {
     sendResponse(res, {
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
       message: error.message,
       error,
@@ -54,14 +55,14 @@ const refreshToken = async (req: Request, res: Response) => {
     );
 
     sendResponse(res, {
-      statusCode: 200,
+      statusCode: StatusCodes.OK,
       success: true,
       message: "Access token generated successfully",
       data: result,
     });
   } catch (error: any) {
     sendResponse(res, {
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       success: false,
       message: error.message,
       error,

@@ -1,4 +1,3 @@
-import Database from "../../db/db";
 import bcrypt from "bcrypt";
 import {
   createJwtPayload,
@@ -9,8 +8,9 @@ import {
 import type { JwtPayload } from "jsonwebtoken";
 import type { QueryResult } from "pg";
 import type { ILoginUser, ISignupUser } from "./auth.interface";
+import DatabaseConn from "../../db/db";
 
-const pool = Database.getConnectionInstance().getPool();
+const pool = DatabaseConn.getConnectionInstance().getPool();
 
 const getUserByEmail = async (email: string): Promise<QueryResult> => {
   return await pool.query(`SELECT * FROM users WHERE email = $1`, [email]);

@@ -1,4 +1,4 @@
-import type { ROLES } from "../../types/roles";
+import type { ROLES } from "../../types/roles.constant";
 
 export interface ISignupUser {
   name: string;

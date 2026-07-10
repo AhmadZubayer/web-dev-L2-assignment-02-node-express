@@ -2,8 +2,8 @@
 import { Pool } from "pg";
 import config from "../config/config";
 
-class Database {
-    private static instance: Database;
+class DatabaseConn {
+    private static instance: DatabaseConn;
     private pool: Pool;
 
     private constructor() {
@@ -12,11 +12,11 @@ class Database {
         });
     }
 
-    public static getConnectionInstance(): Database {
-        if (!Database.instance) {
-            Database.instance = new Database();
+    public static getConnectionInstance(): DatabaseConn {
+        if (!DatabaseConn.instance) {
+            DatabaseConn.instance = new DatabaseConn();
         }
-        return Database.instance;
+        return DatabaseConn.instance;
     }
 
     public getPool(): Pool {
@@ -61,4 +61,4 @@ class Database {
     }
 }
 
-export default Database;
+export default DatabaseConn;
